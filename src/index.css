@@ -1,0 +1,1117 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Amethyst & Violet (Tree A) */
+  --violet-light: #d8b4fe;
+  --violet-primary: #a855f7;
+  --violet-glow: rgba(168, 85, 247, 0.4);
+  --violet-glow-strong: rgba(168, 85, 247, 0.8);
+
+  /* Emerald & Green (Tree B) */
+  --magenta-light: #6ee7b7;
+  --magenta-primary: #10b981;
+  --magenta-glow: rgba(16, 185, 129, 0.4);
+  --magenta-glow-strong: rgba(16, 185, 129, 0.8);
+
+  --accent-gold: hsl(45, 100%, 65%);
+  --accent-gold-glow: hsla(45, 100%, 65%, 0.4);
+
+  --bg-2019: linear-gradient(135deg, #160826 0%, #2f124a 50%, #581c70 100%);
+  /* Dawn */
+  --bg-2020: linear-gradient(135deg, #0e051c 0%, #220e35 50%, #35154f 100%);
+  /* Quarantine (mysterious, dark) */
+  --bg-2021: linear-gradient(135deg, #140526 0%, #2d0b47 40%, #5d1767 75%, #a86237 100%);
+  /* Cracked hope */
+  --bg-2022: linear-gradient(135deg, #0a0216 0%, #230c3d 40%, #5b1d6b 75%, #a63f73 100%);
+  /* Sunset union */
+  --bg-2023: linear-gradient(135deg, #05000e 0%, #120426 40%, #300c4c 80%, #591d7c 100%);
+  /* Twilight */
+  --bg-2024: linear-gradient(135deg, #020007 0%, #0a011a 30%, #190336 70%, #340c5f 100%);
+  /* Starry Night */
+  --bg-2025: linear-gradient(135deg, #010005 0%, #06011a 30%, #110738 60%, #262270 100%);
+  /* Aurora */
+  --bg-2026: linear-gradient(135deg, #020005 0%, #050017 25%, #13052f 50%, #2e085c 75%, #4b108c 100%);
+  /* Celestial */
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  --glass-bg: rgba(15, 6, 28, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover-border: rgba(255, 255, 255, 0.2);
+  --glass-blur: blur(20px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  background-color: #020005;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Background Transition Styles */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  /* LEFT | CENTER | RIGHT */
+  grid-template-rows: 1fr;
+  align-items: stretch;
+  transition: background 2.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Dynamic Sky Gradients based on year class */
+.app-container.year-2019 {
+  background: var(--bg-2019);
+}
+
+.app-container.year-2020 {
+  background: var(--bg-2020);
+}
+
+.app-container.year-2021 {
+  background: var(--bg-2021);
+}
+
+.app-container.year-2022 {
+  background: var(--bg-2022);
+}
+
+.app-container.year-2023 {
+  background: var(--bg-2023);
+}
+
+.app-container.year-2024 {
+  background: var(--bg-2024);
+}
+
+.app-container.year-2025 {
+  background: var(--bg-2025);
+}
+
+.app-container.year-2026 {
+  background: var(--bg-2026);
+}
+
+/* Sun & Moon dynamic light effects */
+.celestial-source {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: all 2.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  filter: blur(40px);
+}
+
+/* 2019: Dawn Sun */
+.year-2019 .celestial-source {
+  top: 30%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(253, 177, 102, 0.7) 0%, rgba(216, 80, 140, 0.35) 50%, transparent 100%);
+}
+
+/* 2020: Quarantined hazy light split */
+.year-2020 .celestial-source {
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(168, 120, 240, 0.25) 0%, rgba(236, 72, 153, 0.15) 50%, transparent 100%);
+  filter: blur(60px);
+}
+
+/* 2021: Crack of Hope Gold light */
+.year-2021 .celestial-source {
+  bottom: 0%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 300px;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(circle, rgba(255, 203, 112, 0.6) 0%, rgba(181, 74, 123, 0.3) 50%, transparent 100%);
+  filter: blur(55px);
+}
+
+/* 2022: Free Golden Sunset */
+.year-2022 .celestial-source {
+  top: 40%;
+  left: 30%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 120, 150, 0.5) 0%, rgba(115, 30, 130, 0.25) 60%, transparent 100%);
+}
+
+/* 2023: Twilight star shine */
+.year-2023 .celestial-source {
+  top: 15%;
+  left: 60%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(138, 44, 138, 0.35) 40%, transparent 100%);
+  filter: blur(25px);
+}
+
+/* 2024: Starry Moon */
+.year-2024 .celestial-source {
+  top: 15%;
+  left: 35%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(230, 240, 255, 0.8) 0%, rgba(60, 20, 109, 0.4) 50%, transparent 100%);
+  filter: blur(15px);
+}
+
+/* 2025: Aurora Glow */
+.year-2025 .celestial-source {
+  top: 5%;
+  left: 45%;
+  transform: translateX(-50%);
+  width: 60vw;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(162, 0, 255, 0.3) 0%, rgba(0, 225, 255, 0.08) 50%, transparent 100%);
+  filter: blur(70px);
+  border-radius: 50%;
+}
+
+/* 2026: Celestial Nebula Core */
+.year-2026 .celestial-source {
+  top: 45%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(175, 78, 255, 0.2) 0%, rgba(236, 72, 153, 0.1) 50%, transparent 100%);
+  filter: blur(80px);
+}
+
+/* ============================================
+   LEFT PANEL: Event Description
+   ============================================ */
+.event-panel {
+  grid-column: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Centra la tarjeta verticalmente en el lateral */
+  align-items: flex-start;
+  padding: 2rem 1.5rem;
+  z-index: 5;
+  position: relative;
+}
+
+/* Header styling - centrado en desktop */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.app-header h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(180, 120, 255, 0.5), 0 0 30px rgba(16, 185, 129, 0.3);
+  margin-bottom: 0.5rem;
+}
+
+.app-header .date-display {
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+.app-header .date-display span.year-highlight {
+  font-weight: 600;
+  color: var(--accent-gold);
+  text-shadow: 0 0 10px var(--accent-gold-glow);
+}
+
+.event-description {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.65;
+  background: rgba(15, 6, 28, 0.5);
+  padding: 1.0rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid rgba(168, 85, 247, 0.6);
+  backdrop-filter: blur(8px);
+  width: 100%;
+  max-height: 80vh;
+  /* Evita que colapse o exceda la pantalla */
+  overflow-y: auto;
+  /* Si el texto llega a cortarse, añade scroll sutil */
+  transition: all 0.5s ease;
+  text-align: left;
+}
+
+/* ============================================
+   CENTER: Tree Viewport
+   ============================================ */
+.main-display {
+  grid-column: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+  position: relative;
+  padding: 2rem 0 1rem 0;
+}
+
+/* Tree container viewport */
+.tree-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  /* En lugar de height: 100%, toma el espacio restante de manera flexible */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   GLASSMORPHIC RIGHT SIDEBAR NAVIGATION (DESKTOP)
+   ========================================================================== */
+
+.controls-panel {
+  grid-column: 3;
+  height: 100%;
+  background: var(--glass-bg);
+  border-left: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 2rem 1.5rem;
+  z-index: 10;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.02);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.controls-panel:hover {
+  border-color: var(--glass-hover-border);
+  box-shadow: 0 16px 45px 0 rgba(142, 68, 173, 0.15),
+    0 0 25px rgba(180, 120, 255, 0.12),
+    inset 0 0 25px rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  padding-bottom: 0.75rem;
+}
+
+.sidebar-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  /* Centra los controles y la barra */
+  align-items: center;
+  /* Evita que se estiren al infinito */
+  gap: 1.2rem;
+  /* Un poco más de espacio entre el slider y los botones */
+  min-height: 0;
+  padding: 1rem 0;
+}
+
+/* Buttons container - Adapted to sidebar */
+.buttons-group.sidebar-buttons {
+  display: flex;
+  flex-direction: column;
+  /* Vertical stacking alongside timeline */
+  flex-shrink: 0;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Custom premium buttons styling */
+.action-button {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Tree SVG base class: centralizes viewport sizing and overflow behavior */
+.tree-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 70vh;
+  overflow: visible;
+  display: block;
+}
+
+.action-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  transition: transform 0.3s ease;
+}
+
+/* >900px: rotate prev/next icons to point vertically
+   - first-child (retroceder, originally left) -> down
+   - last-child (avanzar, originally right) -> up
+   Using -90deg makes right->up and left->down. */
+@media (min-width: 900px) {
+  .buttons-group.sidebar-buttons .action-button:first-child svg,
+  .buttons-group.sidebar-buttons .action-button:last-child svg {
+    transform: rotate(-90deg);
+  }
+
+  /* En pantallas anchas invertir el orden vertical de los botones
+     para que el botón de avanzar quede arriba y retroceder abajo. */
+  .buttons-group.sidebar-buttons {
+    flex-direction: column-reverse;
+  }
+
+}
+
+.action-button:hover:not(:disabled) {
+  background: rgba(180, 120, 255, 0.15);
+  border-color: rgba(180, 120, 255, 0.4);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 20px rgba(180, 120, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.action-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.action-button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Special styling for play/pause toggle button */
+.play-button {
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  background: linear-gradient(135deg, rgba(162, 0, 255, 0.3) 0%, rgba(16, 185, 129, 0.2) 100%) !important;
+  border-color: rgba(180, 120, 255, 0.35) !important;
+}
+
+.play-button.active {
+  background: linear-gradient(135deg, rgba(162, 0, 255, 0.6) 0%, rgba(16, 185, 129, 0.5) 100%) !important;
+  border-color: rgba(52, 211, 153, 0.7) !important;
+  box-shadow: 0 0 25px rgba(162, 0, 255, 0.5) !important;
+  animation: pulse-active 2s infinite;
+}
+
+/* Hide button labels - icons-only in sidebar */
+.btn-text {
+  display: none;
+}
+
+/* ==========================================================================
+   VERTICAL TIMELINE STYLES
+   ========================================================================== */
+.timeline-container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.timeline-vertical {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+}
+
+/* Year labels stacked vertically */
+.timeline-ticks-vertical {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+  flex: 1;
+}
+
+.tick-label-vertical {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.tick-label-vertical:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tick-label-vertical.active {
+  color: var(--accent-gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-shadow: 0 0 8px var(--accent-gold-glow);
+  background: rgba(255, 210, 80, 0.08);
+}
+
+/* Vertical slider track wrapper */
+.timeline-slider-wrapper-vertical {
+  position: relative;
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+/* Fill bar - grows from bottom (2019) upward (2026) */
+.slider-fill-vertical {
+  position: absolute;
+  width: 6px;
+  border-radius: 3px;
+  background: linear-gradient(0deg, rgba(162, 0, 255, 0.8) 0%, rgba(16, 185, 129, 0.8) 100%);
+  pointer-events: none;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  /* transition: height 0.3s ease; */
+}
+
+/* Vertical range slider */
+.timeline-slider-vertical {
+  -webkit-appearance: slider-vertical;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: slider-vertical;
+  width: 6px;
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+}
+
+.timeline-slider-vertical::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid rgba(162, 0, 255, 0.9);
+  box-shadow: 0 0 10px rgba(162, 0, 255, 0.8), 0 0 2px rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.timeline-slider-vertical::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  background: var(--accent-gold);
+  border-color: #ffffff;
+}
+
+.timeline-slider-vertical::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid rgba(162, 0, 255, 0.9);
+  box-shadow: 0 0 10px rgba(162, 0, 255, 0.8);
+  cursor: pointer;
+}
+
+/* Helper prompt placed elegantly in the sidebar */
+.helper-prompt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 1rem;
+  letter-spacing: 1px;
+  animation: float-slow 3s ease-in-out infinite;
+  pointer-events: none;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PURE CSS KEYFRAME ANIMATIONS & EFFECTS
+   ========================================================================== */
+
+/* Swaying wind animation for branches and leaves - INDEPENDENT periods */
+@keyframes swayViolet {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(1.2deg) skewX(0.2deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes swayMagenta {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-1.5deg) skewX(-0.3deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-gentle {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.sway-violet {
+  transform-origin: bottom center;
+  animation: swayViolet 5.8s ease-in-out infinite;
+}
+
+.sway-magenta {
+  transform-origin: bottom center;
+  animation: swayMagenta 6.4s ease-in-out infinite;
+}
+
+.float-element {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+/* Glow effects */
+.violet-glow {
+  filter: drop-shadow(0px 0px 8px var(--violet-glow-strong));
+}
+
+.magenta-glow {
+  filter: drop-shadow(0px 0px 8px var(--magenta-glow-strong));
+}
+
+.gold-glow {
+  filter: drop-shadow(0px 0px 8px var(--accent-gold-glow));
+}
+
+/* Dual Quarantine Dome Styles (2020 & 2021) */
+.dome-left-pulse {
+  animation: leftDomePulse 4.5s ease-in-out infinite;
+}
+
+.dome-right-pulse {
+  animation: rightDomePulse 4.2s ease-in-out infinite;
+}
+
+@keyframes leftDomePulse {
+
+  0%,
+  100% {
+    fill: rgba(168, 85, 247, 0.08);
+    stroke: rgba(168, 85, 247, 0.35);
+    filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.25));
+  }
+
+  50% {
+    fill: rgba(168, 85, 247, 0.15);
+    stroke: rgba(186, 104, 255, 0.55);
+    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+  }
+}
+
+@keyframes rightDomePulse {
+
+  0%,
+  100% {
+    fill: rgba(16, 185, 129, 0.08);
+    stroke: rgba(16, 185, 129, 0.35);
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.25));
+  }
+
+  50% {
+    fill: rgba(16, 185, 129, 0.15);
+    stroke: rgba(52, 211, 153, 0.55);
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.5));
+  }
+}
+
+/* 2021: Cracked & Glowing Golden Hope */
+.dome-crack {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 50, 0.95));
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-crack 3s ease forwards;
+  transition: opacity 1.5s ease;
+}
+
+@keyframes draw-crack {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Rays of Light from Dome cracks reaching the center */
+@keyframes left-ray-reach {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.95) skewY(1deg);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05) skewY(-1deg);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95) skewY(1deg);
+  }
+}
+
+@keyframes right-ray-reach {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.95) skewY(-1deg);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05) skewY(1deg);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95) skewY(-1deg);
+  }
+}
+
+.left-light-ray {
+  fill: url(#gold-ray-grad);
+  mix-blend-mode: screen;
+  transform-origin: 210px 520px;
+  animation: left-ray-reach 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.right-light-ray {
+  fill: url(#gold-ray-grad);
+  mix-blend-mode: screen;
+  transform-origin: 390px 520px;
+  animation: right-ray-reach 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Transition classes for tree growth nodes */
+.grow-path {
+  transition: stroke-width 1.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    d 1.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    stroke 1.8s ease,
+    transform 1.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 1.8s ease;
+}
+
+.leaf-node {
+  transition: transform 1.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 1.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+    fill 1.8s ease;
+  transform-origin: center center;
+}
+
+/* Falling leaf keyframes */
+@keyframes fallingLeaf {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(350px) translateX(60px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.falling-leaf-violet {
+  animation: fallingLeaf 12s linear infinite;
+  fill: hsla(270, 85%, 75%, 0.6);
+}
+
+.falling-leaf-magenta {
+  animation: fallingLeaf 14s linear infinite;
+  animation-delay: 2.5s;
+  fill: hsla(325, 85%, 70%, 0.6);
+}
+
+/* Shooting star for 2026 */
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-35deg) scale(0);
+    opacity: 0;
+  }
+
+  10% {
+    transform: translateX(-30px) translateY(21px) rotate(-35deg) scale(1);
+    opacity: 1;
+  }
+
+  90% {
+    transform: translateX(-270px) translateY(189px) rotate(-35deg) scale(0.4);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-300px) translateY(210px) rotate(-35deg) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1));
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.shooting-star.active {
+  animation: shoot 1.8s cubic-bezier(0.25, 1, 0.2, 1) forwards;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS (MOBILE DRAWER IN PORTRAIT MODE)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    /* Previene errores de cálculo en paddings */
+  }
+
+  .app-container {
+    display: flex;
+    flex-direction: column;
+    /* Cambiado a flex para controlar el orden vertical */
+    height: 100vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .event-panel {
+    width: 100%;
+    height: auto;
+    padding: 0.5rem 1rem;
+    display: block;
+    text-align: center;
+    order: 2;
+    /* Se sitúa justo debajo del Header */
+  }
+
+  .app-header {
+    text-align: center;
+    order: 1;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .app-header .date-display {
+    font-size: 1.1rem;
+  }
+
+  .event-description {
+    font-size: 0.82rem;
+    padding: 0.8rem 1rem;
+    border-left: none;
+    border-radius: 12px;
+    text-align: center;
+    max-height: 15vh;
+    overflow-y: auto;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .main-display {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    order: 1;
+    /* El contenedor principal va primero */
+  }
+
+  .tree-viewport {
+    height: 20vh;
+    min-height: 180px;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+    order: 3;
+    /* Se sitúa ABAJO del event-panel */
+  }
+  .tree-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 50vh;
+  overflow: visible;
+  display: block;
+}
+  /* Control panel turns into a sleek bottom drawer */
+  .controls-panel {
+    grid-column: unset;
+    display: block;
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+    margin: 0.5rem auto 1.5rem auto;
+    padding: 1rem 1.2rem;
+    border-left: none;
+    border-top: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    background: rgba(25, 18, 36, 0.75);
+    order: 4;
+    /* Controles al final */
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-content {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .timeline-container {
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  /* NUEVO COMPORTAMIENTO DEL TIMELINE SLIDER AL 100% Y SOLAPADO */
+  .timeline-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .timeline-ticks-vertical {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 4px;
+  }
+
+  .tick-label-vertical {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    padding: 4px 2px;
+    text-align: center;
+    flex: 1;
+  }
+
+  .tick-label-vertical.active {
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .timeline-slider-wrapper-vertical {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  .timeline-slider-wrapper-vertical::after {
+    content: "";
+    display: block;
+  }
+
+  .slider-fill-vertical {
+    position: absolute;
+    height: 6px !important;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(162, 0, 255, 1) 0%, rgba(16, 185, 129, 1) 100%);
+    z-index: 1;
+    /* Por debajo del input invisible */
+    pointer-events: none;
+  }
+
+  /* INPUT SLIDER NATIVO */
+  .timeline-slider-vertical {
+    -webkit-appearance: none;
+    appearance: none;
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    width: 100%;
+    /* Ocupa el 100% de la línea de tiempo */
+    height: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    /* Pista de fondo */
+    border-radius: 3px;
+    position: relative;
+    z-index: 2;
+    /* Por encima para recibir todos los clics */
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .timeline-slider-vertical::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold-glow);
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+    margin-top: -5px;
+  }
+
+  .timeline-slider-vertical::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  .timeline-slider-vertical::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold-glow);
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+  }
+
+  .buttons-group.sidebar-buttons {
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin-top: 0.8rem;
+  }
+
+  .buttons-group.sidebar-buttons .action-button {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0.4rem;
+    padding: 0.5rem 0.8rem;
+    width: auto;
+  }
+}
